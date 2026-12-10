@@ -1,0 +1,72 @@
+# A made-up worked case: keep a 2006 Corolla, buy a used 2022 Civic, buy a new 2026 Civic on a loan, lease one, or go
+# without a car (rentals, car-share, transit).
+# Every figure is invented for illustration; replace each with your own.
+years = 5
+km_per_year = 15000
+fuel_price = 1.60
+province = "QC"
+as_of_year = 2026
+registration_per_year = 320
+parking_per_year = [0, 300, 900]
+
+[current]
+make = "Toyota"
+model = "Corolla"
+year = 2006
+engine_l = 1.8
+transmission = "A"
+insurance = 850
+repairs = 600
+sale_value = 2000
+
+[cars.civic22]
+make = "Honda"
+model = "Civic"
+year = 2022
+price = 25000
+seller = "dealer"
+fuel_l100 = 6.8
+insurance = 1500
+
+[cars.civic26]
+make = "Honda"
+model = "Civic Sedan"
+year = 2026
+price = 34000
+insurance = 1900
+upkeep = 450
+
+[[choices]]
+name = "Used 2022 Civic, cash"
+car = "civic22"
+how = "cash"
+
+[[choices]]
+name = "New 2026 Civic, loan"
+car = "civic26"
+how = "loan"
+down = 3909
+loan_rate = 0.0649
+loan_months = 60
+
+[[choices]]
+name = "New 2026 Civic, lease"
+car = "civic26"
+how = "lease"
+lease_monthly = 480
+lease_months = 60
+lease_at_signing = 1500
+lease_end_charges = 500
+lease_taxes_included = true
+
+[[choices]]
+name = "No car: rent and car-share"
+how = "rent"
+rental_days = [5, 10, 20]
+rental_daily_rate = 75
+rental_km = [700, 1500, 3000]
+share_hours = [60, 120, 250]
+share_hourly_rate = 5
+share_km = [1500, 3000, 6000]
+share_per_km = 0.35
+transit_per_year = 1200

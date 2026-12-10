@@ -1,0 +1,37 @@
+{
+ "dataset": "Natural Resources Canada, Fuel consumption ratings",
+ "dataset_url": "https://open.canada.ca/data/en/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64",
+ "licence": "Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada)",
+ "attribution": "Contains information licensed under the Open Government Licence - Canada.",
+ "retrieved_on": "2026-12-09",
+ "files": [
+  {
+   "file": "my1995-2014-fuel-consumption-ratings-5-cycle.csv",
+   "url": "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/42495676-28b7-40f3-b0e0-3d7fe005ca56/download/my1995-2014-fuel-consumption-ratings-5-cycle.csv",
+   "encoding": "utf-8",
+   "sha256": "a99334ab5e08f32ad8cb5c378eb6a9620b7a202853259f89ffa655dcf11e0f5a",
+   "bytes": 1432995
+  },
+  {
+   "file": "my2015-2024-fuel-consumption-ratings.csv",
+   "url": "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/c98b9dc8-b23f-4cd8-8b19-e892da1e4688/download/my2015-2024-fuel-consumption-ratings.csv",
+   "encoding": "utf-8",
+   "sha256": "adb157dccde5d954d34b8a068f9dd604ad28b0050d2bb3ba17d26678761d2cb7",
+   "bytes": 827253
+  },
+  {
+   "file": "my2025-fuel-consumption-ratings.csv",
+   "url": "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/d589f2bc-9a85-4f65-be2f-20f17debfcb1/download/my2025-fuel-consumption-ratings.csv",
+   "encoding": "latin-1",
+   "sha256": "46088cd4853987ef7a684f0b0af86e93e83dfaa378607a4750958c996248639c",
+   "bytes": 60700
+  },
+  {
+   "file": "my2026-fuel-consumption-ratings.csv",
+   "url": "https://open.canada.ca/data/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64/resource/9df1b18d-d036-4783-a61c-99f1f75b3ac5/download/my2026-fuel-consumption-ratings.csv",
+   "encoding": "utf-8",
+   "sha256": "88144b951172df0251b4049ea560ed30c765f418298ed459484f3b906f661991",
+   "bytes": 53702
+  }
+ ]
+}
