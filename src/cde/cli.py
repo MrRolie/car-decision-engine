@@ -38,6 +38,7 @@ def main(argv=None) -> int:
     r = sub.add_parser("run", help="compare the choices in a scenario file")
     r.add_argument("scenario")
     r.add_argument("--json", action="store_true")
+    r.add_argument("--by-year", action="store_true", help="also print what each choice has spent by each year end")
     f = sub.add_parser("fuel", help="look up a car's federal fuel rating")
     f.add_argument("make")
     f.add_argument("model")
@@ -67,7 +68,7 @@ def main(argv=None) -> int:
             print(f"cde: {e}", file=sys.stderr)
             return 2
         try:
-            print(json.dumps(out, indent=1) if a.json else report.text(out))
+            print(json.dumps(out, indent=1) if a.json else report.text(out, by_year=a.by_year))
             sys.stdout.flush()
         except BrokenPipeError:  # output piped into head or similar: stop quietly
             os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())

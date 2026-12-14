@@ -23,7 +23,11 @@ def run(sc: Scenario) -> dict:
         # what the cheapest choice leaves you at the end if every dollar it saves is set aside and grown at that rate.
         "yearly_difference": [{"choice": x["name"], "more_per_year_than_cheapest": (x["total"] - cheapest) / sc.years,
                                "savings_invested_at_end": (x["total"] - cheapest)
-                               * (1 + v0["shared.discount_rate"]) ** sc.years}
+                               * (1 + v0["shared.discount_rate"]) ** sc.years,
+                               # the same, at each year end: each month's difference set aside as it happens
+                               "set_aside_by_year": [(a - b) * (1 + v0["shared.discount_rate"]) ** y for y, (a, b)
+                                                     in enumerate(zip(x["spent_so_far_by_year"],
+                                                                      ranked[0]["spent_so_far_by_year"]))]}
                               for x in ranked],
         "choices": [_round(x) for x in ranked],
         "inputs": [{"key": k, "input": V.label(sc, k), "scope": p.scope, "low": p.low, "central": p.central,
@@ -49,6 +53,7 @@ def _round(x: dict) -> dict:
     out = dict(x)
     out["lines"] = [{**ln, "pv": round(ln["pv"], 2)} for ln in x["lines"]]
     out["total"] = round(x["total"], 2)
+    out["spent_so_far_by_year"] = [round(s, 2) for s in x["spent_so_far_by_year"]]
     out["per_year"] = round(x["per_year"], 2)
     out["cash_out"] = {"day_one": round(x["cash_out"]["day_one"], 2),
                        "per_month_by_year": [round(m, 2) for m in x["cash_out"]["per_month_by_year"]],
@@ -62,13 +67,26 @@ def _n(x: float) -> str:
     return f"{x:,.0f}" if abs(x) >= 1000 else f"{x:,.4g}"
 
 
+def _by_year(out: dict) -> list[str]:
+    yrs, best = out["years"], out["choices"][0]["name"]
+    head = f"{'':<38}" + "".join(f"{('day one' if y == 0 else 'year ' + str(y)):>11}" for y in range(yrs + 1))
+    L = [f"Spent so far, end of each year (today's dollars, discounted; a car's remaining value comes back only at "
+         f"the end of year {yrs}):", head]
+    L += [f"{c['name'][:37]:<38}" + "".join(f"{_m(s):>11}" for s in c["spent_so_far_by_year"]) for c in out["choices"]]
+    L += ["", f"Set aside, end of each year: picking {best} over each, each month's difference set aside as it "
+              f"happens and grown at the comparison's real rate of {out['discount_rate']:.1%}:", head]
+    L += [f"{r['choice'][:37]:<38}" + "".join(f"{_m(s):>11}" for s in r["set_aside_by_year"])
+          for r in out["yearly_difference"][1:]]
+    return [""] + L
+
+
 def _m(x: float | None) -> str:
     if x is None:
         return "n/a"
     return f"-${-x:,.0f}" if x < 0 else f"${x:,.0f}"
 
 
-def text(out: dict) -> str:
+def text(out: dict, by_year: bool = False) -> str:
     ver, yrs = out["verdict"], out["years"]
     L = []
     if ver["state"] == "single":
@@ -153,4 +171,6 @@ def text(out: dict) -> str:
     L.append("Left out as equal for every choice: " + ", ".join(out["left_out_as_equal"]) + ".")
     L.append("Not priced (weigh these yourself):")
     L += [f"  - {n}" for n in out["not_priced"]]
+    if by_year:
+        L += _by_year(out)
     return "\n".join(L)

@@ -42,6 +42,7 @@ git clone https://github.com/MrRolie/car-decision-engine
 cd car-decision-engine
 uv run cde run examples/keep-or-replace.toml          # the answer, as text
 uv run cde run examples/keep-or-replace.toml --json   # the same, for an agent
+uv run cde run examples/keep-or-replace.toml --by-year   # also: spent so far and set aside, year by year
 uv run cde --print-schema                             # every key a scenario file takes
 uv run cde --print-sources                            # every default, its band and its source
 uv run cde fuel Toyota Corolla 2006 --engine-l 1.8     # a car's federal fuel rating

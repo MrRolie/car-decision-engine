@@ -610,3 +610,37 @@ def test_readme_savings_figure_matches_the_example():
     by = {c["how"]: c for c in out["choices"]}
     grow = (by["loan"]["total"] - by["keep"]["total"]) * (1 + out["discount_rate"]) ** out["years"]
     assert f"about ${round(grow, -3):,.0f} after five years" in readme
+
+
+# ---- year by year (the showcase's line chart, 2026-12-13) ----
+
+def test_spent_so_far_by_year_hand_calc():
+    # Discount and inflation 0: the kept car spends fuel 1,800 + insurance 1,200 + repairs 600 a year; its value
+    # at the end (9,000) comes back only at the end of the horizon.
+    raw = base(years=2)
+    out = report.run(scenario.build(raw))
+    keep = next(c for c in out["choices"] if c["how"] == "keep")
+    assert keep["spent_so_far_by_year"] == pytest.approx([0, 3600, 7200 - 9000], abs=0.01)
+    assert keep["spent_so_far_by_year"][-1] == pytest.approx(keep["total"], abs=0.01)
+
+
+def test_set_aside_by_year_grows_a_day_one_gap():
+    # Two cars identical but for price: the whole gap is paid on day one, so the set-aside balance is that gap
+    # grown at the real rate, year by year.
+    raw = base(years=2, discount_rate=0.03)
+    raw["cars"]["c"] = {**raw["cars"]["b"], "price": 23000}
+    raw["choices"].append({"name": "Buy dearer", "car": "c", "how": "cash"})
+    out = report.run(scenario.build(raw))
+    rows = {r["choice"]: r["set_aside_by_year"] for r in out["yearly_difference"]}
+    gap = 3000 * (1 + QC)
+    diff = [a - b for a, b in zip(rows["Buy dearer"], rows["Buy cash"])]
+    assert diff == pytest.approx([gap, gap * 1.03, gap * 1.03 ** 2], abs=0.01)
+    assert rows["Buy dearer"][-1] == pytest.approx(
+        next(r for r in out["yearly_difference"] if r["choice"] == "Buy dearer")["savings_invested_at_end"], abs=0.01)
+
+
+def test_by_year_flag_prints_the_table():
+    r = subprocess.run([sys.executable, "-m", "cde.cli", "run", str(ROOT / "examples" / "keep-or-replace.toml"),
+                        "--by-year"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert "Spent so far, end of each year" in r.stdout and "$45,186" in r.stdout and "$50,093" in r.stdout

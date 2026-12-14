@@ -198,6 +198,10 @@ def evaluate_choice(sc: Scenario, ch: Choice, v: dict, strict: bool = False) -> 
         keys = fl.keys[name] + (["shared.discount_rate"] if any(flows[1:]) else [])
         lines.append({"line": name, "pv": pv, "class": _line_class(sc, keys, fl.base_class[name]), "keys": keys})
     total = sum(x["pv"] for x in lines)
+    # spent so far: the same discounted flows, summed to the end of each year (a car's remaining value is
+    # credited only at the end of the horizon, so a bought car's path drops in the last year)
+    flow = [sum(f[m] for f in fl.lines.values()) for m in range(n + 1)]
+    spent_by_year = [sum(flow[m] * disc[m] for m in range(12 * y + 1)) for y in range(sc.years + 1)]
 
     # cash out: day one, and the average month of each year, in today's dollars
     # day one: every month-0 flow; on a loan the borrowed amount (a negative month-0 financing flow) nets
@@ -215,7 +219,7 @@ def evaluate_choice(sc: Scenario, ch: Choice, v: dict, strict: bool = False) -> 
         per_month.append(tot / 12)
     return {
         "id": ch.id, "name": ch.name, "how": ch.how, "car": car.label if car else None,
-        "lines": lines, "total": total, "per_year": total / sc.years,
+        "lines": lines, "total": total, "per_year": total / sc.years, "spent_so_far_by_year": spent_by_year,
         "cash_out": {"day_one": day_one, "per_month_by_year": per_month, "later_lump_sums": lumps},
         "debt": debt, "tax_note": tax_note,
     }
