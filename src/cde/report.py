@@ -20,7 +20,7 @@ def run(sc: Scenario) -> dict:
         "verdict": ver,
         "discount_rate": v0["shared.discount_rate"],
         # Present values are discounted at the discount rate, so compounding the gap forward at that rate gives
-        # what the cheapest choice leaves you at the end if every dollar it saves is set aside and earns that rate.
+        # what the cheapest choice leaves you at the end if every dollar it saves is set aside and grown at that rate.
         "yearly_difference": [{"choice": x["name"], "more_per_year_than_cheapest": (x["total"] - cheapest) / sc.years,
                                "savings_invested_at_end": (x["total"] - cheapest)
                                * (1 + v0["shared.discount_rate"]) ** sc.years}
@@ -77,9 +77,9 @@ def text(out: dict) -> str:
         L.append(f"{ver['best']} is cheapest. Per year, in today's dollars, over {yrs} years:")
         for row in out["yearly_difference"][1:]:
             L.append(f"  {row['choice']:<40} +{_m(row['more_per_year_than_cheapest'])} a year; "
-                     f"{_m(row['savings_invested_at_end'])} by the end of year {yrs} if invested")
-        L.append(f"  (\"If invested\": what picking {ver['best']} leaves you at the end, in today's dollars,")
-        L.append(f"  if each dollar it saves earns {out['discount_rate']:.1%} a year after inflation, the discount rate.)")
+                     f"{_m(row['savings_invested_at_end'])} by the end of year {yrs} if set aside")
+        L.append(f"  (\"If set aside\": what picking {ver['best']} leaves you at the end, in today's dollars, setting aside")
+        L.append(f"  each dollar it saves as it is saved, grown at the comparison's real rate of {out['discount_rate']:.1%} a year.)")
         L.append("")
         L.append(f"Verdict: {ver['state']}. ({ver['how_read']}.)")
         for f in ver["failures"]:

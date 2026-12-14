@@ -24,7 +24,7 @@ cost, after what the car is worth at the end, is $9,668 a year.
 
 Keeping the Corolla instead costs $5,839 a year less. Set that money aside
 as it is saved and grow it at the 2% real rate the comparison already uses, and it comes to
-**$32,232** by the end of year 5, in today's dollars. The engine prints this "if invested" figure for every choice
+**$32,232** by the end of year 5, in today's dollars. The engine prints this "if set aside" figure for every choice
 against the cheapest; the rate is the same discount rate the true cost already uses, so the ranking does not
 change, only what the gap is worth to you at the end.
 
@@ -37,7 +37,7 @@ its repairs stay below **$4,391 a year**; the figure given was $600. That
 verdict is **clear**. A break-even turns your own judgment of your car into the decision; it
 holds the other inputs at their central values, so it moves if they move.
 
-## 4. Too close to call, and what would settle it
+## 4. Too close to call, and what would narrow it
 
 ![Line chart: the yearly cost of going without a car rises with rental days a year and crosses keeping the Corolla at 19.](act4_too_close_to_call.png)
 

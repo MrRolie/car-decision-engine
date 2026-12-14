@@ -224,7 +224,7 @@ cost, after what the car is worth at the end, is {money(loan['per_year'])} a yea
 
 Keeping the Corolla instead costs {money(loan['per_year'] - keep['per_year'])} a year less. Set that money aside
 as it is saved and grow it at the {out['discount_rate']:.0%} real rate the comparison already uses, and it comes to
-**{money(grow)}** by the end of year {out['years']}, in today's dollars. The engine prints this "if invested" figure for every choice
+**{money(grow)}** by the end of year {out['years']}, in today's dollars. The engine prints this "if set aside" figure for every choice
 against the cheapest; the rate is the same discount rate the true cost already uses, so the ranking does not
 change, only what the gap is worth to you at the end.
 
@@ -237,7 +237,7 @@ its repairs stay below **{money(kb['break_even'])} a year**; the figure given wa
 verdict is **{out3['verdict']['state']}**. A break-even turns your own judgment of your car into the decision; it
 holds the other inputs at their central values, so it moves if they move.
 
-## 4. Too close to call, and what would settle it
+## 4. Too close to call, and what would narrow it
 
 ![Line chart: the yearly cost of going without a car rises with {flip['input'].split(',')[0]} and crosses keeping the Corolla at {flip['break_even']:,.0f}.](act4_too_close_to_call.png)
 

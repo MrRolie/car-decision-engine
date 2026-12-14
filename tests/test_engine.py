@@ -599,7 +599,9 @@ def test_savings_invested_grow_at_the_discount_rate():
     rows = {r["choice"]: r["savings_invested_at_end"] for r in out["yearly_difference"]}
     assert rows["Buy dearer"] - rows["Buy cash"] == pytest.approx(3000 * (1 + QC) * 1.03 ** 2, abs=0.01)
     assert min(rows.values()) == 0.0  # the cheapest choice is the baseline
-    assert "by the end of year 2 if invested" in report.text(out)
+    txt = report.text(out)
+    assert "by the end of year 2 if set aside" in txt
+    assert "invest" not in txt and "earns" not in txt  # a real rate the comparison uses, not a promised return
 
 
 def test_readme_savings_figure_matches_the_example():

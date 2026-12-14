@@ -32,11 +32,14 @@ of this example, with every input and its source, are in [docs/story/STORY.md](d
 - **What it cannot price, named every time.** Safety first: an older car lacks modern crash protection and driver
   aids, which is a real reason to replace one, not a matter of looks.
 
-## Run it
+## Get it and run it
 
-You need [uv](https://docs.astral.sh/uv/). No other dependencies.
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) (it fetches the right Python itself) and git.
+No other dependencies, and nothing to install beyond those two.
 
 ```
+git clone https://github.com/MrRolie/car-decision-engine
+cd car-decision-engine
 uv run cde run examples/keep-or-replace.toml          # the answer, as text
 uv run cde run examples/keep-or-replace.toml --json   # the same, for an agent
 uv run cde --print-schema                             # every key a scenario file takes
@@ -48,9 +51,11 @@ Copy `examples/keep-or-replace.toml` into a `scenarios/` folder (`mkdir scenario
 stay yours) and put in your own figures. Figures you cannot know for sure (kilometres, fuel price, repairs,
 insurance, values, usage) can be given as `[low, central, high]`; prices and contract terms are single numbers.
 
-**With your own Claude:** open this folder in Claude Code and ask your question in plain words ("should I keep my
-2012 Corolla or lease a new one?"). The skill in `.claude/skills/cde/` has Claude ask for your numbers in one
-message, write the scenario, run the engine and read the answer back with every source.
+**With your own Claude:** the engine is this code plus a Claude Code skill (`.claude/skills/cde/`) that runs it.
+After the two lines above, start Claude Code in the `car-decision-engine` folder (`claude`) and ask your question in
+plain words ("should I keep my 2012 Corolla or lease a new one?"). The skill loads with the folder; Claude asks for
+your numbers in one message, writes the scenario, runs the engine and reads the answer back with every source.
+It needs Claude Code, because the engine runs in a terminal; the claude.ai chat app can't run it.
 
 ## What it compares
 

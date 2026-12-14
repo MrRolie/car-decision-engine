@@ -33,7 +33,7 @@ yours: do not do the arithmetic yourself, and never present a number the engine 
 4. **Read back** the inputs with their source class (`user`, `cited`, `estimate`) before the verdict, so they
    can catch a wrong figure.
 5. **Answer** in this order, using the engine's words and figures:
-   - the yearly difference between the choices, first, with what it grows to by the end "if invested" (the
+   - the yearly difference between the choices, first, with what it grows to by the end "if set aside" (the
      engine prints it; it uses the discount rate, so it is not a promise of any market return);
    - the verdict, `clear` or `too close to call`, with what decides it (break-even values, the inputs that move
      the gap most) and the estimates it rests on;
@@ -49,7 +49,8 @@ yours: do not do the arithmetic yourself, and never present a number the engine 
 - Every number you repeat keeps its source class. An estimate is called an estimate, with the direction the engine
   gives for it.
 - "Too close to call" is a complete answer: say what decides it, as the engine names it (break-even values, the
-  inputs that move the gap most), and which of their own figures would narrow it.
+  inputs that move the gap most), and which of their own figures would narrow it. Never say a figure would
+  "settle" it: the verdict also rests on the other ranges and estimates.
 - Never recommend a dealer, lender, insurer or listing site, and never add a link to one.
 - If the engine refuses (a missing key, a province with no tax rule, a lease term that does not divide the
   horizon), pass its message on and ask for the figure; do not work around it.
