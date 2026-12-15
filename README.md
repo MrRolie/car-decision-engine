@@ -52,11 +52,16 @@ Copy `examples/keep-or-replace.toml` into a `scenarios/` folder (`mkdir scenario
 stay yours) and put in your own figures. Figures you cannot know for sure (kilometres, fuel price, repairs,
 insurance, values, usage) can be given as `[low, central, high]`; prices and contract terms are single numbers.
 
-**With your own Claude:** the engine is this code plus a Claude Code skill (`.claude/skills/cde/`) that runs it.
-After the two lines above, start Claude Code in the `car-decision-engine` folder (`claude`) and ask your question in
-plain words ("should I keep my 2012 Corolla or lease a new one?"). The skill loads with the folder; Claude asks for
-your numbers in one message, writes the scenario, runs the engine and reads the answer back with every source.
-It needs Claude Code, because the engine runs in a terminal; the claude.ai chat app can't run it.
+**With your own Claude:** the engine is this code plus a skill (`.claude/skills/cde/`) that tells Claude how to run
+it. Claude asks for your numbers in one message, writes the scenario, runs the engine and reads the answer back with
+every source. Two ways in:
+
+- *Claude Code:* after the two lines above, start Claude Code in the `car-decision-engine` folder (`claude`) and ask
+  in plain words ("should I keep my 2012 Corolla or lease a new one?"). The skill loads with the folder.
+- *The claude.ai app:* download this repo as a ZIP (the green Code button, then Download ZIP), attach it to a chat
+  and write "Unzip this, read .claude/skills/cde/SKILL.md, follow it and use its engine to answer:" followed by your
+  question. Claude runs the engine in the app's own code sandbox. Tested once, on 2026-12-14; installing it as a
+  claude.ai Skill is not tested.
 
 ## What it compares
 
